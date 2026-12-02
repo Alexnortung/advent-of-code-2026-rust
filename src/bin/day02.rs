@@ -58,14 +58,9 @@ fn color_to_char(color: &Colors) -> char {
     }
 }
 
-fn distance_between_colors(from: &Colors, to: &Colors) -> i32 {
-    let distance = to.to_owned() as i8 - from.to_owned() as i8;
-    let actual_distance = if distance <= 0 {
-        distance + 6
-    } else {
-        distance
-    };
-    actual_distance as i32
+fn distance_between_colors(from: Colors, to: Colors) -> i32 {
+    let distance = to as i8 - from as i8;
+    ((distance - 1) as i32).rem_euclid(6) + 1
 }
 
 fn main() {
@@ -84,7 +79,7 @@ fn main() {
     let mut pos: i32 = 0;
 
     for next_color in input_as_enum.clone() {
-        let actual_distance = distance_between_colors(&current_color, &next_color);
+        let actual_distance = distance_between_colors(current_color, next_color);
         // println!(
         //     "Moved from {pos} ({} -> {}) {actual_distance}",
         //     color_to_char(&current_color),
@@ -113,7 +108,7 @@ fn main() {
         if *count == 0 {
             continue;
         }
-        let distance_to_next_color = distance_between_colors(&current_color, &color) as u32;
+        let distance_to_next_color = distance_between_colors(current_color, color) as u32;
         let distance_by_this_color = (count - 1) * 6;
         println!("Moved from {distance} ({current_color} -> {color}) by {distance_to_next_color} and {distance_by_this_color}");
         distance += distance_to_next_color;
