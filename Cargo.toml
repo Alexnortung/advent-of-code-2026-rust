@@ -8,3 +8,4 @@ license = "MIT"
 
 [dependencies]
 phf = { version = "0.14", features = ["macros"] }
+array2d = { version = "0.3" }
